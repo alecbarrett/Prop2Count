@@ -51,8 +51,9 @@ setMethod(
 #' @param object A Seurat or Single Cell Experiment object
 #' @param idents The colname(s) in the metadata to use as identifiers for aggregation & calculating proportions
 #' @param sep A character to separate the ident names, if there's more than one metadata column being used
-#' @param min_cells A number, the minimum number of barcodes in a unique replicate (see idents) that will be aggregated
-#' @param round A boolean value, indicating whether or not to round the transformed proportions output down to an integer
+#' @param min_cells A number, the minimum number of barcodes in a unique replicate (see idents) that will be aggregated. Must be at least 2; replicates with fewer than 10 cells are kept but trigger a warning.
+#' @param round A boolean value, indicating whether or not to round the transformed proportions output to the nearest integer
+#' @param assay For Seurat objects, the assay to take counts from. Default = 'RNA'
 #'
 #' @return A Prop2Count object with transformed counts
 #' @export
@@ -60,36 +61,38 @@ create_Prop2Count <- function(object,
                               idents,
                               sep = '__',
                               min_cells = 10,
-                              round = FALSE) {
-  if(!is(object, 'Seurat') & !is(object, 'SingleCellExperiment')) {
+                              round = FALSE,
+                              assay = 'RNA') {
+  if(!is(object, 'Seurat') && !is(object, 'SingleCellExperiment')) {
     stop("Input object must be a Seurat or Single Cell Experiment object")
   }
 
   if(is(object, 'Seurat')){
-
-    data_object <- get_replicate_counts_proportions_Seurat(
-      object = object,
-      idents = idents,
-      min_cells = min_cells,
-      sep = sep
-    )
+    counts_matrix <- seurat_counts(object, assay = assay)
+    metadata <- object@meta.data
+  } else {
+    counts_matrix <- sce_counts(object)
+    metadata <- sce_metadata(object)
   }
 
-  if(is(object, 'SingleCellExperiment')){
+  data_object <- aggregate_replicates(
+    counts_matrix = counts_matrix,
+    metadata = metadata,
+    idents = idents,
+    min_cells = min_cells,
+    sep = sep,
+    original_name = object_name(substitute(object))
+  )
 
-    data_object <- get_replicate_counts_proportions_SCE(
-      object = object,
-      idents = idents,
-      min_cells = min_cells,
-      sep = sep
-    )
-  }
 
-
-  prop2count_ <- prop2count(
-    proportions_matrix = data_object$proportions,
-    nCell_vector = data_object$nCells,
-    round = round
+  ## small replicates were already reported by aggregate_replicates()
+  prop2count_ <- withCallingHandlers(
+    prop2count(
+      proportions_matrix = data_object$proportions,
+      nCell_vector = data_object$nCells,
+      round = round
+    ),
+    prop2count_small_replicate_warning = function(w) invokeRestart('muffleWarning')
   )
 
   result <- methods::new(

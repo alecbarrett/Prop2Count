@@ -2,13 +2,14 @@
 % Please edit documentation in R/get_replicates_counts_proportions.R
 \name{get_replicate_counts_proportions_Seurat}
 \alias{get_replicate_counts_proportions_Seurat}
-\title{Collect aggregated data from Seurat Object, an internal function in Prop2Count}
+\title{Collect aggregated data from a Seurat object}
 \usage{
 get_replicate_counts_proportions_Seurat(
   object,
   idents,
   min_cells = 10,
-  sep = "__"
+  sep = "__",
+  assay = "RNA"
 )
 }
 \arguments{
@@ -16,9 +17,11 @@ get_replicate_counts_proportions_Seurat(
 
 \item{idents}{The colname(s) in the metadata to use as identifiers for aggregation & calculating proportions, what I call replicates here}
 
-\item{min_cells}{A number, the minimum number of barcodes in a unique replicate (see idents) that will be aggregated, fewer than this number will be excluded from the data}
+\item{min_cells}{A number, the minimum number of barcodes in a unique replicate (see idents) that will be aggregated, fewer than this number will be excluded from the data. Must be at least 2; replicates with fewer than 10 cells are kept but trigger a warning.}
 
 \item{sep}{A character to separate the ident names, if there's more than one metadata column being used. Pick a pretty unique thing that's easy to separate on later}
+
+\item{assay}{The assay to take counts from. Default = 'RNA'}
 }
 \value{
 A list containing the following items:
@@ -26,15 +29,19 @@ A list containing the following items:
 \item \code{counts}: the total counts per replicate in each gene
 \item \code{proportions}: the proportion of cells in the replicate with >0 counts in each gene
 \item \code{nCells}: the total cells in the replicate
+\item \code{replicate.data}: a replicates x idents data.frame, with an nCells column
+\item \code{meta.data}: a list of summary values
 }
 }
 \description{
-Collect aggregated data from Seurat Object, an internal function in Prop2Count
+Works with Seurat v3/v4 (\code{Assay}) and v5 (\code{Assay5}) objects. Counts are read
+from the \code{counts} layer of \code{assay}.
 }
 \examples{
 \dontrun{
-   L4_CeNGEN_data <- Data(L4_CeNGEN_data)
-   example_list <- get_replicate_counts_proportions_Seurat(L4_CeNGEN_data, c('Cell.type',
-                                                           'Experiment'))
+   seurat_ob <- readRDS(system.file('extdata', 'Vignette_Seurat_object_V5.rds',
+                                    package = 'Prop2CountR'))
+   example_list <- get_replicate_counts_proportions_Seurat(seurat_ob,
+                                                           c('Cell.type', 'Experiment'))
 }
 }

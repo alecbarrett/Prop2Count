@@ -9,7 +9,7 @@ prevent_infinite(proportions_matrix, nCell_vector)
 \arguments{
 \item{proportions_matrix}{a genes x replicates matrix of proportions from 0,1.}
 
-\item{nCell_vector}{a named vector with integers showing the number of cells in each replicate.}
+\item{nCell_vector}{a vector with integers showing the number of cells in each replicate. If named, it is matched to the columns of \code{proportions_matrix} by name; otherwise by position. Every replicate needs at least 2 cells.}
 }
 \value{
 A matrix of proportions with all proportions less than 1, modified proportions will be returned as nCells-1/nCells

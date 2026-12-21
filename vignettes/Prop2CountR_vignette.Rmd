@@ -10,14 +10,17 @@ vignette: >
 ---
 
 ```{r setup, include=FALSE}
-knitr::opts_chunk$set(echo = TRUE)
+knitr::opts_chunk$set(
+  echo = TRUE,
+  eval = requireNamespace('SeuratObject', quietly = TRUE)
+)
 ```
 
 # Load Libraries
 
-```{r, echo=FALSE}
-### using Seurat V5
-library(Seurat)
+```{r}
+### the example is a Seurat V5 object; SeuratObject is enough to read it
+library(SeuratObject)
 library(Prop2CountR)
 ```
 
