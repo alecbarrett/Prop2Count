@@ -4,17 +4,21 @@
 \alias{Plot_prop2count}
 \title{plot the relationship between proportions and log-counts in the original dataset}
 \usage{
-Plot_prop2count(Prop2Count_object, replicate = "highest", model = "logit")
+Plot_prop2count(
+  Prop2Count_object,
+  replicate = "highest",
+  model = c("logit", "poisson")
+)
 }
 \arguments{
-\item{Prop2Count_object}{a genes x replicates matrix of proportions from 0,1.}
+\item{Prop2Count_object}{a Prop2Count object, from \code{\link[=create_Prop2Count]{create_Prop2Count()}}}
 
-\item{replicate}{Either 'highest' or 'random' which will select a single replicate to plot. 'highest' returns the replicate with the most cells, and 'random' returns a random replicate}
+\item{replicate}{Either 'highest', 'random', or the name of a replicate. 'highest' plots the replicate with the most cells (the first, if tied), and 'random' plots a random replicate}
 
 \item{model}{a character string indicating which transformation model to use. Current options are 'logit' and 'poisson'}
 }
 \value{
-a matrix of values from 0,infinity to be used as counts for downstream applications
+Called for its side effect of drawing a plot. Invisibly returns the name of the replicate that was plotted.
 }
 \description{
 plot the relationship between proportions and log-counts in the original dataset

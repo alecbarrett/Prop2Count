@@ -8,3 +8,6 @@
 ^doc$
 ^Meta$
 ^vignettes/*html$
+^\.DS_Store$
+(^|/)\.DS_Store$
+^LICENSE\.md$

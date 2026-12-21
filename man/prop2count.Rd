@@ -9,13 +9,13 @@ prop2count(proportions_matrix, nCell_vector, round = FALSE)
 \arguments{
 \item{proportions_matrix}{a genes x replicates matrix of proportions from 0,1.}
 
-\item{nCell_vector}{a named vector with integers showing the number of cells in each replicate.}
+\item{nCell_vector}{a vector with integers showing the number of cells in each replicate. If named, it is matched to the columns of \code{proportions_matrix} by name; otherwise by position. Replicates with fewer than 2 cells are an error, and fewer than 10 cells a warning.}
 
-\item{round}{a boolean value indicating whether or not to round the output down to an integer value}
+\item{round}{a boolean value indicating whether or not to round the output to the nearest integer}
 }
 \value{
 a matrix of values from 0,infinity to be used as counts for downstream applications
 }
 \description{
-Converts proportions to a counts-like space
+Each proportion \code{p} in replicate \code{r} becomes \code{p / (1 - p) * nCells[r]}.
 }

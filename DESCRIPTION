@@ -1,23 +1,31 @@
 Package: Prop2CountR
 Type: Package
-Title: single cell RNA-seq package for denoised pseudobulk counts
-Version: 0.1.2
-Author: Alec Barrett
-Maintainer: Alec Barrett <alec.barrett@yale.edu>
-Description: More about what it does (maybe more than one line)
-    Use four spaces when indenting paragraphs within the Description.
+Title: Denoised Pseudobulk Counts from Single Cell RNA-Seq Detection Rates
+Version: 0.1.3
+Authors@R: person(given = "Alec", family = "Barrett", role = c("aut", "cre"),
+    email = "alec.barrett@yale.edu")
+Description: Aggregates single cell RNA-seq data into replicates (pseudobulk)
+    and converts the proportion of cells with non-zero counts for each gene
+    into a counts-like value, using a parameter-free logit model scaled by the
+    number of cells in each replicate. This representation is more robust to
+    rare, strong contamination than summed counts. Accepts 'Seurat' and
+    'SingleCellExperiment' objects.
 License: MIT + file LICENSE
 Encoding: UTF-8
-LazyData: true
-RoxygenNote: 7.2.3
+RoxygenNote: 7.3.3
+Depends: R (>= 4.1.0)
 Imports: 
+    graphics,
     Matrix,
     methods,
-    SummarizedExperiment
+    stats
 Roxygen: list(markdown = TRUE)
 Suggests: 
     knitr,
     rmarkdown,
+    SeuratObject (>= 5.0.0),
+    SingleCellExperiment,
+    SummarizedExperiment,
     testthat (>= 3.0.0)
 VignetteBuilder: knitr
 Config/testthat/edition: 3

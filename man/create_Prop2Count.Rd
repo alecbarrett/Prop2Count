@@ -4,7 +4,14 @@
 \alias{create_Prop2Count}
 \title{Create a Prop2Count object}
 \usage{
-create_Prop2Count(object, idents, sep = "__", min_cells = 10, round = FALSE)
+create_Prop2Count(
+  object,
+  idents,
+  sep = "__",
+  min_cells = 10,
+  round = FALSE,
+  assay = "RNA"
+)
 }
 \arguments{
 \item{object}{A Seurat or Single Cell Experiment object}
@@ -13,9 +20,11 @@ create_Prop2Count(object, idents, sep = "__", min_cells = 10, round = FALSE)
 
 \item{sep}{A character to separate the ident names, if there's more than one metadata column being used}
 
-\item{min_cells}{A number, the minimum number of barcodes in a unique replicate (see idents) that will be aggregated}
+\item{min_cells}{A number, the minimum number of barcodes in a unique replicate (see idents) that will be aggregated. Must be at least 2; replicates with fewer than 10 cells are kept but trigger a warning.}
 
-\item{round}{A boolean value, indicating whether or not to round the transformed proportions output down to an integer}
+\item{round}{A boolean value, indicating whether or not to round the transformed proportions output to the nearest integer}
+
+\item{assay}{For Seurat objects, the assay to take counts from. Default = 'RNA'}
 }
 \value{
 A Prop2Count object with transformed counts

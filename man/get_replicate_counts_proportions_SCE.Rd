@@ -2,7 +2,7 @@
 % Please edit documentation in R/get_replicates_counts_proportions.R
 \name{get_replicate_counts_proportions_SCE}
 \alias{get_replicate_counts_proportions_SCE}
-\title{Collect aggregated data from SingleCellExperiment object, an internal function in Prop2Count}
+\title{Collect aggregated data from a SingleCellExperiment object}
 \usage{
 get_replicate_counts_proportions_SCE(
   object,
@@ -16,18 +16,13 @@ get_replicate_counts_proportions_SCE(
 
 \item{idents}{The colname(s) in the metadata to use as identifiers for aggregation & calculating proportions, what I call replicates here}
 
-\item{min_cells}{A number, the minimum number of barcodes in a unique replicate (see idents) that will be aggregated, fewer than this number will be excluded from the data}
+\item{min_cells}{A number, the minimum number of barcodes in a unique replicate (see idents) that will be aggregated, fewer than this number will be excluded from the data. Must be at least 2; replicates with fewer than 10 cells are kept but trigger a warning.}
 
 \item{sep}{A character to separate the ident names, if there's more than one metadata column being used. Pick a pretty unique thing that's easy to separate on later}
 }
 \value{
-A list containing the following items:
-\itemize{
-\item \code{counts}: the total counts per replicate in each gene
-\item \code{proportions}: the proportion of cells in the replicate with >0 counts in each gene
-\item \code{nCells}: the total cells in the replicate
-}
+See \code{\link[=get_replicate_counts_proportions_Seurat]{get_replicate_counts_proportions_Seurat()}}
 }
 \description{
-Collect aggregated data from SingleCellExperiment object, an internal function in Prop2Count
+Counts are read from the \code{counts} assay.
 }
